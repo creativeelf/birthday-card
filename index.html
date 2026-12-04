@@ -93,7 +93,9 @@ main[data-motion="on"] .letter-reveal svg{animation:card-hover 3.2s -.9s ease-in
 @keyframes reveal-card-land{0%{opacity:0;transform:translate(-56%,-54.5%) scale(.85)}25%{opacity:1;transform:translate(-56%,-54.5%) scale(.85)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.card-stage[data-state="settled"] video{animation:none}.card-stage[data-state="settled"] #bruce-card-art{animation:none;opacity:1}}
 .birthday-controls{display:flex;align-items:center;justify-content:center;gap:.5rem}
-#birthday-music-toggle{width:auto;min-width:44px;padding:0 .73rem;display:inline-flex;align-items:center;gap:.36rem}
+#birthday-music-toggle{width:44px;padding:0}
+#birthday-music-toggle .music-slash{display:none}
+#birthday-music-toggle[data-off] .music-slash{display:block}
 #birthday-music-toggle[hidden]{display:none}
 #birthday-music-toggle[aria-pressed="true"]{background:#fce7ce;border-color:#b78475}
 #birthday-music-toggle svg{width:15px;height:15px;flex:none}
@@ -145,8 +147,8 @@ main[data-motion="on"] .letter-reveal svg{animation:card-hover 3.2s -.9s ease-in
   </div>
   <div class="birthday-controls">
   <button id="sketch-motion" type="button" aria-label="Pause animations" hidden>Ⅱ</button>
-    <button id="birthday-music-toggle" type="button" aria-label="Background music" aria-pressed="false" hidden>
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4v11.3a4 4 0 1 0 2 3.5V8l8-2v7.3a4 4 0 1 0 2 3.5V1z"/></svg><span>Music off</span>
+    <button id="birthday-music-toggle" type="button" aria-label="Background music" aria-pressed="true" title="Background music" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4v11.3a4 4 0 1 0 2 3.5V8l8-2v7.3a4 4 0 1 0 2 3.5V1z"/><g class="music-slash" fill="none" stroke-linecap="round"><path d="M3 3l18 18" stroke="#fffdf7" stroke-width="5"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.5"/></g></svg>
     </button>
   </div>
   <audio id="birthday-music" src="bruce-birthday-music.mp3" loop preload="none"></audio>
@@ -443,32 +445,43 @@ preference.addEventListener('change',e=>{if(e.matches&&letterDialog.open)finishL
 (() => {
   const track = document.getElementById('birthday-music');
   const button = document.getElementById('birthday-music-toggle');
-  const label = button.querySelector('span');
-  let allowed = true;
-  let starting = false;
-  try { allowed = sessionStorage.getItem('birthday-music') !== 'off'; } catch {}
+  let enabled = true;
+  let playing = false;
+  let started = false;
+  try { enabled = sessionStorage.getItem('birthday-music') !== 'off'; } catch {}
   const sync = () => {
-    const playing = !track.paused;
-    button.setAttribute('aria-pressed', String(playing));
-    label.textContent = playing ? 'Music on' : 'Music off';
+    button.toggleAttribute('data-off', !enabled);
+    button.setAttribute('aria-pressed', String(enabled));
+    button.title = !enabled ? 'Turn music on' : playing ? 'Turn music off' : 'Start music';
   };
-  const start = async () => {
-    if (!allowed || starting || !track.paused) return;
-    starting = true;
-    try { await track.play(); if (!allowed) track.pause(); }
-    catch { /* A visitor can use the music button if autoplay is blocked. */ }
-    finally { starting = false; sync(); }
+  const start = () => {
+    if (!enabled || playing) return;
+    // Invoke play inside the trusted click as well as on load for mobile autoplay policies.
+    track.play().catch(() => {});
   };
-  button.hidden = false;
-  track.addEventListener('play', sync);
-  track.addEventListener('pause', sync);
-  track.addEventListener('error', sync);
-  button.addEventListener('click', () => {
-    allowed = track.paused && !starting;
-    try { sessionStorage.setItem('birthday-music', allowed ? 'on' : 'off'); } catch {}
-    if (allowed) start(); else track.pause();
+  track.addEventListener('playing', () => {
+    if (!enabled) { track.pause(); return; }
+    playing = true;
+    started = true;
     sync();
   });
+  track.addEventListener('pause', () => { playing = false; sync(); });
+  button.addEventListener('click', () => {
+    if (enabled && (playing || started)) {
+      enabled = false;
+      track.pause();
+    } else {
+      enabled = true;
+      start();
+    }
+    try { sessionStorage.setItem('birthday-music', enabled ? 'on' : 'off'); } catch {}
+    sync();
+  });
+  document.addEventListener('click', event => {
+    if (event.isTrusted && !button.contains(event.target) && enabled && !started) start();
+  }, {capture: true});
+  button.hidden = false;
+  sync();
   start();
 })();
 </script>
