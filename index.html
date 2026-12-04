@@ -13,6 +13,9 @@ body{margin:0;background:radial-gradient(circle at top left,#ffe2b4,transparent 
 main{width:100%;max-width:108rem;height:100vh;height:100svh;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);padding:var(--gap);padding-top:max(var(--gap),env(safe-area-inset-top));padding-bottom:max(var(--gap),env(safe-area-inset-bottom));}
 .wall{min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch}
 .tile{display:grid;place-items:center;min-width:0;min-height:0;background:transparent;border:1px solid #b4874930;border-radius:clamp(.35rem,1.4vmin,.85rem);padding:clamp(.18rem,.65vmin,.48rem);overflow:hidden;box-shadow:none}
+.tile{cursor:zoom-in}
+.tile:hover{border-color:#a56b57}
+.tile:focus-visible{outline:3px solid #a34329;outline-offset:-3px}
 .tile img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;mix-blend-mode:multiply}
 button{justify-self:center;display:inline-grid;place-items:center;border:1px solid #d6bbc9;border-radius:999px;background:#fffdf7;color:var(--ink);width:44px;height:36px;cursor:pointer;font:700 .92rem system-ui,sans-serif}
 button[hidden]{display:none}
@@ -43,13 +46,15 @@ main[data-motion="on"] .card-reveal svg{animation:card-hover 3.2s ease-in-out in
 .card-reveal:hover svg,.card-reveal:focus-visible svg{filter:drop-shadow(0 .45rem .55rem #6e3c365f) brightness(1.13)}
 .card-reveal:focus-visible,.reveal-actions a:focus-visible{outline:3px solid #8a4935}
 @keyframes card-hover{0%,100%{transform:translateY(2px) rotate(-3deg)} 50%{transform:translateY(-5px) rotate(3deg)}}
-#bruce-dialog{max-inline-size:calc(100% - 1.3rem);max-block-size:calc(100% - 1.3rem);padding:0;border:0;background:transparent;color:white;overflow:auto}
-#bruce-dialog::backdrop{background:rgba(31,20,24,.8);backdrop-filter:blur(3px)}
+#bruce-dialog,#sketch-dialog{max-inline-size:calc(100% - 1.3rem);max-block-size:calc(100% - 1.3rem);padding:0;border:0;background:transparent;color:white;overflow:auto}
+#bruce-dialog::backdrop,#sketch-dialog::backdrop{background:rgba(31,20,24,.8);backdrop-filter:blur(3px)}
 .reveal-sheet{display:grid;gap:.45rem;justify-items:center}
 .reveal-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%}
 .reveal-actions a{display:inline-flex;min-height:44px;align-items:center;padding:0 .6rem;color:#fff1d7;text-underline-offset:.22em}
 .reveal-actions button{font-size:1.4rem;width:44px;height:44px}
 .reveal-sheet img{display:block;width:min(78vw,calc((100svh - 4.3rem)*.7142857),35rem);height:auto;border-radius:4.6% / 3.3%;box-shadow:0 .3rem 1.6rem #100a0bc4}
+.sketch-sheet img{width:min(91vw,62rem,calc((100svh - 5.2rem) * var(--aspect,1)));height:auto;border-radius:.45rem;background:var(--paper);box-shadow:0 .3rem 1.6rem #100a0bc4}
+.sketch-sheet .reveal-actions{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -79,12 +84,12 @@ main[data-motion="on"] .card-reveal svg{animation:card-hover 3.2s ease-in-out in
 </a>
   </header>
   <div class="wall">
-    <div class="tile"><img src="birthday-card.jpg" data-animation="birthday-card.gif" width="336" height="448" alt="Birthday card drawn in crayon"></div>
-    <div class="tile"><img src="sketch-christmas-tree.jpg" data-animation="sketch-christmas-tree.gif" width="336" height="448" decoding="async" alt="A Christmas tree taking shape in colorful crayon"></div>
-    <div class="tile"><img src="sketch-movie-night.jpg" data-animation="sketch-movie-night.gif" width="448" height="336" decoding="async" alt="A cozy movie night taking shape in crayon"></div>
-    <div class="tile"><img src="sketch-polaroid.jpg" data-animation="sketch-polaroid.gif" width="336" height="448" decoding="async" alt="A Polaroid-style portrait drawn in crayon"></div>
-    <div class="tile"><img src="sketch-gallery-visit.jpg" data-animation="sketch-gallery-visit.gif" width="336" height="448" decoding="async" alt="A gallery visit drawn in crayon"></div>
-    <div class="tile"><img src="sketch-candlelight.jpg" data-animation="sketch-candlelight.gif" width="448" height="336" decoding="async" alt="Three friends by candlelight, drawn in crayon"></div>
+    <a class="tile" href="birthday-card.gif" aria-haspopup="dialog" aria-controls="sketch-dialog"><img src="birthday-card.jpg" data-animation="birthday-card.gif" width="336" height="448" alt="Birthday card drawn in crayon"></a>
+    <a class="tile" href="sketch-christmas-tree.gif" aria-haspopup="dialog" aria-controls="sketch-dialog"><img src="sketch-christmas-tree.jpg" data-animation="sketch-christmas-tree.gif" width="336" height="448" decoding="async" alt="A Christmas tree taking shape in colorful crayon"></a>
+    <a class="tile" href="sketch-movie-night.gif" aria-haspopup="dialog" aria-controls="sketch-dialog"><img src="sketch-movie-night.jpg" data-animation="sketch-movie-night.gif" width="448" height="336" decoding="async" alt="A cozy movie night taking shape in crayon"></a>
+    <a class="tile" href="sketch-polaroid.gif" aria-haspopup="dialog" aria-controls="sketch-dialog"><img src="sketch-polaroid.jpg" data-animation="sketch-polaroid.gif" width="336" height="448" decoding="async" alt="A Polaroid-style portrait drawn in crayon"></a>
+    <a class="tile" href="sketch-gallery-visit.gif" aria-haspopup="dialog" aria-controls="sketch-dialog"><img src="sketch-gallery-visit.jpg" data-animation="sketch-gallery-visit.gif" width="336" height="448" decoding="async" alt="A gallery visit drawn in crayon"></a>
+    <a class="tile" href="sketch-candlelight.gif" aria-haspopup="dialog" aria-controls="sketch-dialog"><img src="sketch-candlelight.jpg" data-animation="sketch-candlelight.gif" width="448" height="336" decoding="async" alt="Three friends by candlelight, drawn in crayon"></a>
   </div>
   <button id="sketch-motion" type="button" aria-label="Pause animations" hidden>Ⅱ</button>
 </main>
@@ -97,18 +102,103 @@ main[data-motion="on"] .card-reveal svg{animation:card-hover 3.2s ease-in-out in
     <img id="bruce-card-art" width="1100" height="1540" alt="Bruce the Mischievous, a red-green legendary Raccoon with ward 2, a roast-counter win condition, and 2 power and 5 toughness.">
   </div>
 </dialog>
+<dialog id="sketch-dialog" aria-label="Enlarged birthday sketch">
+  <div class="reveal-sheet sketch-sheet">
+    <div class="reveal-actions">
+      <form method="dialog"><button type="submit" value="close" aria-label="Close sketch" autofocus>×</button></form>
+    </div>
+    <img id="sketch-lightbox-art" alt="">
+  </div>
+</dialog>
 <script>
 const toggle=document.querySelector('#sketch-motion');
 const sketches=[...document.querySelectorAll('[data-animation]')];
 const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let playing;
+let activeSketch;
+const animations=new WeakMap();
+const sketchDialog=document.querySelector('#sketch-dialog');
+const sketchArt=document.querySelector('#sketch-lightbox-art');
+
+// Change GIF frame delays without decoding or recompressing any pixels.
+function halfSpeed(bytes){
+  const end=bytes.length;
+  let i=13, frames=0;
+  if(end<14||String.fromCharCode(...bytes.subarray(0,3))!=='GIF')throw Error('Not a GIF');
+  const colorTableSize=packed=>packed&128 ? 3*(2**((packed&7)+1)) : 0;
+  const subBlocks=()=>{
+    while(i<end){
+      const size=bytes[i++];
+      if(!size)return;
+      i+=size;
+    }
+    throw Error('Incomplete GIF block');
+  };
+  i+=colorTableSize(bytes[10]);
+  while(i<end){
+    const marker=bytes[i++];
+    if(marker===0x3b&&frames)return bytes;
+    if(marker===0x21){
+      const label=bytes[i++];
+      if(label===0xf9){
+        if(bytes[i]!==4||i+5>=end||bytes[i+5]!==0)throw Error('Invalid GIF frame control');
+        const delay=bytes[i+2]+256*bytes[i+3];
+        // Browsers treat sub-20 ms values as a 100 ms frame delay.
+        const slowed=Math.min(65535,2*(delay<2?10:delay));
+        bytes[i+2]=slowed&255;
+        bytes[i+3]=slowed>>8;
+        frames++;
+      }
+      subBlocks();
+    }else if(marker===0x2c){
+      if(i+9>=end)throw Error('Incomplete image descriptor');
+      i+=9+colorTableSize(bytes[i+8])+1;
+      subBlocks();
+    }else throw Error('Unknown GIF block');
+  }
+  throw Error('Incomplete GIF');
+}
+function playSketch(img){
+  if(!animations.has(img)){
+    animations.set(img,fetch(img.dataset.animation)
+      .then(response=>{if(!response.ok)throw Error('Sketch unavailable');return response.arrayBuffer();})
+      .then(buffer=>URL.createObjectURL(new Blob([halfSpeed(new Uint8Array(buffer))],{type:'image/gif'})))
+      .catch(()=>{animations.delete(img);return img.dataset.animation;}));
+  }
+  return animations.get(img);
+}
+function showSketch(img,target){
+  target.src=img.dataset.still;
+  if(playing)playSketch(img).then(url=>{
+    if(playing&&(img===target||(sketchDialog.open&&activeSketch===img)))target.src=url;
+  });
+}
+sketches.forEach(img=>{
+  img.dataset.still=img.getAttribute('src');
+  const tile=img.closest('.tile');
+  tile.addEventListener('click',event=>{
+    if(typeof sketchDialog.showModal!=='function'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    activeSketch=img;
+    sketchArt.alt=img.alt;
+    sketchArt.style.setProperty("--aspect",img.width&&img.height ? Number(img.getAttribute("width"))/Number(img.getAttribute("height")) : 1);
+    sketchDialog.setAttribute('aria-label',img.alt);
+    sketchDialog.showModal();
+    showSketch(img,sketchArt);
+  });
+});
+sketchDialog.addEventListener('click',event=>{if(event.target===sketchDialog)sketchDialog.close();});
+sketchDialog.addEventListener('close',()=>{
+  if(sketchDialog.open)return;
+  activeSketch?.closest('.tile').focus({preventScroll:true});
+  activeSketch=null;
+  sketchArt.removeAttribute('src');
+});
 function showMotion(on){
   playing=on;
   document.querySelector('main').dataset.motion=on?'on':'off';
-  sketches.forEach(img=>{
-    img.dataset.still ||= img.getAttribute('src');
-    img.src=on?img.dataset.animation:img.dataset.still;
-  });
+  sketches.forEach(img=>showSketch(img,img));
+  if(activeSketch&&sketchDialog.open)showSketch(activeSketch,sketchArt);
   toggle.textContent=on?'Ⅱ':'▶';
   toggle.setAttribute('aria-label',on?'Pause animations':'Play animations');
 }
