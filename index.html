@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#fff6e0">
+<title>Happy Birthday! 🎂</title>
+<style>
+:root{color-scheme:light;--paper:#fff6e0;--ink:#35223d;--plum:#562d65}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(circle at 12% 12%,#ffe1b1,transparent 34%),radial-gradient(circle at 89% 81%,#ffdce8,transparent 39%),var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100% - 2rem,43rem);margin:clamp(1.4rem,4vh,3rem) auto;text-align:center}
+h1{font:700 clamp(2.25rem,8vw,4rem)/1.05 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;margin:0 0 .35rem;letter-spacing:-.045em;color:var(--plum)}
+p{margin:0 0 1rem}
+.card{margin:auto;position:relative;width:fit-content;max-width:100%;background:#fffdf7;border:1px solid #e7d1a8;border-radius:1.3rem;box-shadow:0 10px 35px #59325724;padding:clamp(.4rem,1.4vw,.85rem)}
+video{display:block;border-radius:.8rem;width:auto;max-width:100%;max-height:64svh;background:#fffdf7;margin:auto}
+.actions{margin-top:1rem;min-height:2.9rem}
+button{border:0;border-radius:100vw;background:var(--plum);color:white;padding:.65rem 1.5rem;min-height:2.9rem;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+button:hover{background:#6c3b7c} button:focus-visible,a:focus-visible{outline:3px solid #a34329;outline-offset:4px}
+noscript a{color:var(--plum)}
+@media (max-height:580px) and (orientation:landscape){video{max-height:52svh}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Happy Birthday!</h1>
+  <p>A little wish, drawn in crayon. 🎂</p>
+  <div class="card">
+    <video id="card" controls playsinline preload="metadata" poster="birthday-card.jpg" aria-label="Crayon birthday card drawing timelapse">
+      <source src="birthday-card.mp4" type="video/mp4">
+      <a href="birthday-card.mp4">Open the birthday card video</a>
+    </video>
+  </div>
+  <div class="actions">
+    <button id="play" type="button" hidden>▶ Play the card</button>
+    <noscript><a href="birthday-card.mp4">Open the birthday card video</a></noscript>
+  </div>
+</main>
+<script>
+const video=document.querySelector('#card'),button=document.querySelector('#play');
+function update(){
+  button.textContent=video.ended?'↻ Replay the card':video.paused?'▶ Play the card':'Pause the card';
+}
+button.hidden=false;
+for(const event of ['play','pause','ended']) video.addEventListener(event,update);
+button.addEventListener('click',async()=>{
+  if(!video.paused&&!video.ended){video.pause();return;}
+  if(video.ended)video.currentTime=0;
+  try{await video.play();}catch{video.focus();} 
+  update();
+});
+</script>
+</body>
+</html>
